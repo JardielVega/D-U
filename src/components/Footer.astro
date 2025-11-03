@@ -1,0 +1,168 @@
+---
+const currentYear = new Date().getFullYear();
+
+const faqs = [
+  {
+    question: "¿Qué tipos de vidrio ofrecen?",
+    answer: "Templado, laminado, insulado, reflectivo, bajo emisivo y más."
+  },
+  {
+    question: "¿Cuánto toma una instalación?",
+    answer: "2-3 horas para duchas, proyectos grandes varían. Cronograma detallado incluido."
+  },
+  {
+    question: "¿Ofrecen garantía?",
+    answer: "Sí, 5 años en vidrio y 2 años en instalación."
+  },
+  {
+    question: "¿Servicio de emergencia?",
+    answer: "Sí, 24/7 disponible para situaciones urgentes."
+  }
+];
+---
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const faqItems = document.querySelectorAll('[data-faq-item]');
+    
+    faqItems.forEach(item => {
+      const trigger = item.querySelector('[data-faq-trigger]');
+      const answer = item.querySelector('[data-faq-answer]');
+      
+      trigger?.addEventListener('click', () => {
+        const isOpen = answer?.classList.contains('max-h-96');
+        
+        // Cerrar todos los otros
+        faqItems.forEach(other => {
+          const otherAnswer = other.querySelector('[data-faq-answer]');
+          otherAnswer?.classList.remove('max-h-96');
+          otherAnswer?.classList.add('max-h-0');
+          other.querySelector('[data-faq-trigger]')?.classList.remove('text-accent-cyan');
+        });
+        
+        // Toggle el actual
+        if (!isOpen) {
+          answer?.classList.remove('max-h-0');
+          answer?.classList.add('max-h-96');
+          trigger?.classList.add('text-accent-cyan');
+        }
+      });
+    });
+  });
+</script>
+<footer class="bg-crystal-900 text-white py-12">
+  <div class="container">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Logo y descripción -->
+      <div class="space-y-4">
+        <div class="flex items-center space-x-2">
+          <svg class="w-8 h-8 text-accent-cyan" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="text-xl font-bold">D&U</span>
+        </div>
+        <p class="text-crystal-400">
+          Expertos en soluciones de vidrio y cristal para hogares y negocios.
+          Más de 20 años transformando espacios.
+        </p>
+      </div>
+
+      <!-- Preguntas Frecuentes Acordeón -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Preguntas Frecuentes</h3>
+        <ul class="space-y-0 text-sm">
+          {faqs.map((faq, index) => (
+            <li data-faq-item class="border-b border-crystal-700">
+              <button
+                data-faq-trigger
+                class="w-full px-0 py-2 flex items-center justify-between text-crystal-400 hover:text-white transition-colors font-medium text-xs"
+              >
+                <span>{faq.question}</span>
+              </button>
+              <div
+                data-faq-answer
+                class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+              >
+                <p class="px-0 py-2 text-crystal-500 text-xs bg-transparent">
+                  {faq.answer}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Horario -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Horario de Atención</h3>
+        <ul class="space-y-2 text-crystal-400">
+          <li class="flex justify-between">
+            <span>Lunes - Viernes</span>
+            <span>9:00 - 18:00</span>
+          </li>
+          <li class="flex justify-between">
+            <span>Sábado</span>
+            <span>10:00 - 14:00</span>
+          </li>
+          <li class="flex justify-between">
+            <span>Domingo</span>
+            <span>Cerrado</span>
+          </li>
+        </ul>
+        <p class="mt-4 text-accent-cyan">
+          Servicio de emergencia 24/7
+        </p>
+      </div>
+
+      <!-- Contacto -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Contacto</h3>
+        <ul class="space-y-2 text-crystal-400">
+          <li class="flex items-center space-x-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>Av. del Cristal 123, CDMX</span>
+          </li>
+          <li>
+            <a href="tel:+525512345678" class="flex items-center space-x-2 hover:text-white transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span>+52 55 1234 5678</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:contacto@cristaleria-aurora.com" class="flex items-center space-x-2 hover:text-white transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>contacto@cristaleria-aurora.com</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Línea divisoria -->
+    <hr class="border-crystal-800 my-8" />
+
+    <!-- Copyright y políticas -->
+    <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+      <p class="text-crystal-500 text-sm">
+        © {currentYear} D&U. Todos los derechos reservados.
+      </p>
+      <div class="flex space-x-4 text-sm">
+        <a href="#" class="text-crystal-500 hover:text-white transition-colors">
+          Política de Privacidad
+        </a>
+        <a href="#" class="text-crystal-500 hover:text-white transition-colors">
+          Términos y Condiciones
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

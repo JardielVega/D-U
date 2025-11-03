@@ -1,0 +1,79 @@
+---
+const products = [
+  {
+    title: "Espejos",
+    description: "Espejos a medida con acabados premium y bordes biselados.",
+    image: "https://images.unsplash.com/photo-1618220252344-8ec99ec624b1?ixlib=rb-4.0.3",
+    features: ["Biselados", "Iluminados", "Decorativos"]
+  },
+  {
+    title: "Vidrio Templado",
+    description: "Máxima resistencia y seguridad para divisiones y mamparas.",
+    image: "https://images.unsplash.com/photo-1600607687101-9f2b182d478e?ixlib=rb-4.0.3",
+    features: ["Anti-impacto", "Transparente", "Tintado"]
+  },
+  {
+    title: "Barandales",
+    description: "Elegantes barandales de vidrio para escaleras y balcones.",
+    image: "https://images.unsplash.com/photo-1614597314354-05b14a801ea0?ixlib=rb-4.0.3",
+    features: ["Minimalistas", "Seguros", "Personalizables"]
+  },
+  {
+    title: "Duelas de Vidrio",
+    description: "Pisos y entrepisos de vidrio con alta resistencia.",
+    image: "https://images.unsplash.com/photo-1604082692712-77a8606e9f60?ixlib=rb-4.0.3",
+    features: ["Antideslizantes", "Iluminados", "Decorativos"]
+  },
+  {
+    title: "Puertas de Ducha",
+    description: "Diseños modernos para baños elegantes y funcionales.",
+    image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3",
+    features: ["Corredizas", "Abatibles", "Personalizadas"]
+  }
+];
+---
+<section id="productos" class="py-20 bg-crystal-100">
+  <div class="container">
+    <h2 class="section-title text-center">Nuestros Productos</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+      {products.map((product, idx) => (
+        <article class="group glass-effect rounded-lg overflow-hidden transform transition-all duration-300 hover:-translate-y-1 hover:shadow-xl scroll-animation fade-in-up" style={`animation-delay: ${idx * 120}ms`}>
+          <div class="relative h-64">
+            <img 
+              src={product.image} 
+              alt={product.title}
+              class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-crystal-900/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </div>
+          
+          <div class="p-6">
+            <h3 class="text-2xl font-semibold text-crystal-800 mb-2">{product.title}</h3>
+            <p class="text-crystal-600 mb-4">{product.description}</p>
+            
+            <div class="flex flex-wrap gap-2">
+              {product.features.map(feature => (
+                <span class="px-3 py-1 text-sm bg-crystal-200 text-crystal-700 rounded-full">
+                  {feature}
+                </span>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center mt-12">
+      <a href="#contacto" class="btn btn-primary inline-flex items-center">
+        Solicitar información
+        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

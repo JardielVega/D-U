@@ -1,0 +1,241 @@
+---
+---
+<header class="fixed w-full z-50 transition-all duration-300" id="header">
+  <nav class="max-w-7xl mx-auto px-4">
+    <div id="nav-content" class="px-6 py-4 flex items-center justify-between transition-all duration-500 rounded-b-2xl">
+      <!-- Logo -->
+      <a href="/" class="flex items-center space-x-3">
+        <svg id="logo-icon" class="w-10 h-10 text-white drop-shadow-lg transition-colors duration-500" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span id="logo-text" class="text-xl font-bold text-white drop-shadow-lg transition-colors duration-500">D&U</span>
+      </a>
+
+      <!-- Menú desktop -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a id="link-1" href="#sobre-nosotros" class="text-white drop-shadow transition-colors duration-500 hover:text-accent-cyan relative group">
+          Sobre Nosotros
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-accent-cyan group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a id="link-2" href="#productos" class="text-white drop-shadow transition-colors duration-500 hover:text-accent-cyan relative group">
+          Productos
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-accent-cyan group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a id="link-3" href="#servicios" class="text-white drop-shadow transition-colors duration-500 hover:text-accent-cyan relative group">
+          Servicios
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-accent-cyan group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a id="link-4" href="#galeria" class="text-white drop-shadow transition-colors duration-500 hover:text-accent-cyan relative group">
+          Galería
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-accent-cyan group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a href="#contacto" class="btn btn-primary">Contactar</a>
+      </div>
+
+      <!-- Botón menú móvil -->
+      <button id="mobile-menu-button" class="md:hidden" aria-label="Menú" aria-expanded="false">
+        <svg id="menu-icon" class="w-6 h-6 text-white drop-shadow transition-colors duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path class="menu-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          <path class="menu-close hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menú móvil -->
+    <div id="mobile-menu" class="absolute left-4 right-4 top-20 p-6 hidden md:hidden transition-all duration-500 rounded-2xl bg-white/30 backdrop-blur-md border border-white/20 shadow-lg">
+      <nav class="flex flex-col space-y-3">
+        <a href="#sobre-nosotros" class="text-white drop-shadow hover:text-accent-cyan transition-colors duration-500 text-sm font-medium">Sobre Nosotros</a>
+        <a href="#productos" class="text-white drop-shadow hover:text-accent-cyan transition-colors duration-500 text-sm font-medium">Productos</a>
+        <a href="#servicios" class="text-white drop-shadow hover:text-accent-cyan transition-colors duration-500 text-sm font-medium">Servicios</a>
+        <a href="#galeria" class="text-white drop-shadow hover:text-accent-cyan transition-colors duration-500 text-sm font-medium">Galería</a>
+        
+        <!-- Divisor -->
+        <div class="h-px bg-white/20 my-2"></div>
+        
+        <!-- Botón Contactar más pequeño -->
+        <a href="#contacto" class="mobile-contactar inline-flex items-center justify-center px-4 py-2 rounded-lg bg-accent-cyan text-white font-semibold text-sm shadow-lg shadow-accent-cyan/25 hover:bg-accent-cyan/90 transition-all duration-300 transform hover:-translate-y-0.5">Contactar</a>
+      </nav>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const navContent = document.getElementById('nav-content');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileMenuButton = document.getElementById('mobile-menu-button');
+  const menuOpen = document.querySelector('.menu-open');
+  const menuClose = document.querySelector('.menu-close');
+  const logoText = document.getElementById('logo-text');
+  const logoIcon = document.getElementById('logo-icon');
+  const menuIcon = document.getElementById('menu-icon');
+  const links = document.querySelectorAll('#link-1, #link-2, #link-3, #link-4');
+
+  // Toggle menú móvil
+  mobileMenuButton?.addEventListener('click', () => {
+    const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
+    mobileMenuButton.setAttribute('aria-expanded', (!isExpanded).toString());
+    
+    if (isExpanded) {
+      // Cerrar menú
+      mobileMenu?.classList.add('hidden');
+    } else {
+      // Abrir menú con animación fade-in
+      mobileMenu?.classList.remove('hidden');
+      mobileMenu?.classList.remove('fade-out');
+      mobileMenu?.classList.add('fade-in');
+      
+      // Remover la clase fade-in después de la animación
+      setTimeout(() => {
+        mobileMenu?.classList.remove('fade-in');
+      }, 300);
+    }
+    
+    menuOpen?.classList.toggle('hidden');
+    menuClose?.classList.toggle('hidden');
+  });
+
+  // Cerrar menú al hacer click en un link
+  const mobileLinks = mobileMenu?.querySelectorAll('a');
+  mobileLinks?.forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenuButton?.setAttribute('aria-expanded', 'false');
+      mobileMenu?.classList.add('hidden');
+      menuOpen?.classList.remove('hidden');
+      menuClose?.classList.add('hidden');
+    });
+  });
+
+  // Transparent to Liquid Glass blanco al scroll
+  window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    const threshold = 100;
+    const progress = Math.min(scrolled / threshold, 1);
+
+    if (navContent) {
+      if (scrolled > 0) {
+        // Transición gradual
+        navContent.style.backgroundColor = `rgba(255, 255, 255, ${0.8 * progress})`;
+        navContent.style.backdropFilter = `blur(${15 * progress}px)`;
+        
+        // Cambiar color del texto cuando aparece el fondo
+        if (progress > 0.3) {
+          logoText.style.color = '#0f172a';
+          logoIcon.style.color = '#0f172a';
+          menuIcon.style.color = '#0f172a';
+          links.forEach(link => {
+            link.style.color = '#0f172a';
+            link.classList.remove('drop-shadow');
+          });
+          logoText.classList.remove('drop-shadow-lg');
+          logoIcon.classList.remove('drop-shadow-lg');
+          menuIcon.classList.remove('drop-shadow');
+        } else {
+          logoText.style.color = 'white';
+          logoIcon.style.color = 'white';
+          menuIcon.style.color = 'white';
+          links.forEach(link => {
+            link.style.color = 'white';
+            link.classList.add('drop-shadow');
+          });
+          logoText.classList.add('drop-shadow-lg');
+          logoIcon.classList.add('drop-shadow-lg');
+          menuIcon.classList.add('drop-shadow');
+        }
+        
+        if (progress > 0.5) {
+          navContent.classList.add('shadow-lg');
+        } else {
+          navContent.classList.remove('shadow-lg');
+        }
+      } else {
+        // Transparente
+        navContent.style.backgroundColor = 'transparent';
+        navContent.style.backdropFilter = 'blur(0px)';
+        navContent.classList.remove('shadow-lg');
+        logoText.style.color = 'white';
+        logoIcon.style.color = 'white';
+        menuIcon.style.color = 'white';
+        links.forEach(link => {
+          link.style.color = 'white';
+          link.classList.add('drop-shadow');
+        });
+        logoText.classList.add('drop-shadow-lg');
+        logoIcon.classList.add('drop-shadow-lg');
+        menuIcon.classList.add('drop-shadow');
+      }
+    }
+
+    // Mismo efecto en menú móvil
+    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+      mobileMenu.style.backgroundColor = `rgba(255, 255, 255, ${0.8 * progress})`;
+      mobileMenu.style.backdropFilter = `blur(${15 * progress}px)`;
+      
+      // Cambiar color del texto del menú móvil
+      const mobileLinks = mobileMenu.querySelectorAll('a');
+      if (progress > 0.3) {
+        mobileLinks.forEach(link => {
+          link.style.color = '#0f172a';
+          link.classList.remove('drop-shadow');
+        });
+      } else {
+        mobileLinks.forEach(link => {
+          link.style.color = 'white';
+          link.classList.add('drop-shadow');
+        });
+      }
+    }
+  });
+
+  // Cerrar menú al hacer scroll
+  let lastScrollY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const currentScrollY = window.scrollY;
+    
+    // Si el menú está abierto y hacemos scroll
+    if (!mobileMenu?.classList.contains('hidden') && currentScrollY !== lastScrollY) {
+      // Agregar clase fade-out
+      mobileMenu?.classList.add('fade-out');
+      
+      // Esperar a que termine la animación y cerrar
+      setTimeout(() => {
+        mobileMenuButton?.setAttribute('aria-expanded', 'false');
+        mobileMenu?.classList.add('hidden');
+        mobileMenu?.classList.remove('fade-out');
+        menuOpen?.classList.remove('hidden');
+        menuClose?.classList.add('hidden');
+      }, 300);
+    }
+    
+    lastScrollY = currentScrollY;
+  });
+</script>
+
+<style>
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeOut {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  #mobile-menu.fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+
+  #mobile-menu.fade-out {
+    animation: fadeOut 0.3s ease-out forwards;
+  }
+</style>

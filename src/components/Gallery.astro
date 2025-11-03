@@ -1,0 +1,190 @@
+---
+const galleryItems = [
+  {
+    id: 1,
+    title: "Barandal de vidrio templado",
+    before: "https://images.unsplash.com/photo-1561518776-e76a4dc2a133?ixlib=rb-4.0.3",
+    after: "https://images.unsplash.com/photo-1613545325278-f24b0cae1224?ixlib=rb-4.0.3",
+    category: "Barandales"
+  },
+  {
+    id: 2,
+    title: "Ducha con cristal templado",
+    before: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?ixlib=rb-4.0.3",
+    after: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3",
+    category: "Puertas de Ducha"
+  },
+  {
+    id: 3,
+    title: "División de oficina en vidrio",
+    before: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3",
+    after: "https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3",
+    category: "Divisiones"
+  },
+  {
+    id: 4,
+    title: "Espejo decorativo",
+    before: "https://images.unsplash.com/photo-1536376072261-38c75010e6c9?ixlib=rb-4.0.3",
+    after: "https://images.unsplash.com/photo-1618220252344-8ec99ec624b1?ixlib=rb-4.0.3",
+    category: "Espejos"
+  },
+  {
+    id: 5,
+    title: "Fachada de vidrio",
+    before: "https://images.unsplash.com/photo-1545486332-9e0999c535b2?ixlib=rb-4.0.3&w=600",
+    after: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3",
+    category: "Fachadas"
+  },
+  {
+    id: 6,
+    title: "Mesa de vidrio templado",
+    before: "https://images.unsplash.com/photo-1535595046282-9b2f1c64f7c9?ixlib=rb-4.0.3",
+    after: "https://images.unsplash.com/photo-1493934558415-9d19f2084410?ixlib=rb-4.0.3",
+    category: "Mobiliario"
+  }
+];
+---
+<section id="galeria" class="py-20 bg-crystal-100">
+  <div class="container">
+    <h2 class="section-title text-center">Galería de Proyectos</h2>
+    <p class="text-crystal-600 text-center max-w-2xl mx-auto mb-12">
+      Arrastra el divisor en cada proyecto para ver la transformación antes y después.
+    </p>
+    
+    <!-- Grid de galería con slider before-after -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+      {galleryItems.map((item) => (
+        <article class="group overflow-hidden rounded-lg glass-effect shadow-lg hover:shadow-xl transition-all duration-300">
+          <div class="relative aspect-[4/3] bg-black/10 before-after-container select-none">
+            <!-- Imagen After (de fondo) -->
+            <img 
+              src={item.after} 
+              alt={`${item.title} - Después`}
+              class="w-full h-full object-cover"
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+            />
+
+            <!-- Slider Before-After con imagen ANTES -->
+            <div 
+              class="absolute inset-0 overflow-hidden before-after-slider"
+              style="width: 50%;"
+            >
+              <img 
+                src={item.before} 
+                alt={`${item.title} - Antes`}
+                class="w-full h-full object-cover absolute inset-0"
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+              />
+            </div>
+
+            <!-- Handle del slider - Minimalista -->
+            <div 
+              class="absolute top-0 bottom-0 w-0.5 bg-white/80 cursor-col-resize hover:bg-white hover:w-1 before-after-handle z-10 shadow-lg"
+              style="left: 50%;"
+            ></div>
+
+            <!-- Etiquetas minimalistas y elegantes -->
+            <div class="absolute top-4 left-4 text-accent-cyan text-xs font-semibold tracking-widest opacity-90 hover:opacity-100 transition-opacity z-20 pointer-events-none drop-shadow-md">
+              ANTES
+            </div>
+            <div class="absolute top-4 right-4 text-accent-cyan text-xs font-semibold tracking-widest opacity-90 hover:opacity-100 transition-opacity z-20 pointer-events-none drop-shadow-md">
+              DESPUÉS
+            </div>
+
+            <!-- Overlay minimalista con información (aparece en hover) -->
+            <div class="absolute inset-0 bg-gradient-to-t from-crystal-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3 z-5">
+              <div class="text-white">
+                <p class="text-xs text-accent-cyan font-semibold uppercase tracking-wide">{item.category}</p>
+                <h3 class="text-xs font-semibold mt-0.5">{item.title}</h3>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  // Before-After Slider - Ultra rápido sin transiciones
+  function initBeforeAfterSliders() {
+    const containers = document.querySelectorAll('.before-after-container');
+    
+    containers.forEach((container) => {
+      const slider = container.querySelector('.before-after-slider');
+      const handle = container.querySelector('.before-after-handle');
+      
+      if (!slider || !handle) return;
+      
+      let isActive = false;
+      
+      function updateBoth(event) {
+        const rect = container.getBoundingClientRect();
+        let x;
+        
+        if (event.touches) {
+          x = event.touches[0].clientX - rect.left;
+        } else {
+          x = event.clientX - rect.left;
+        }
+        
+        // Limitar entre 0 y ancho
+        x = Math.max(0, Math.min(x, rect.width));
+        
+        // Actualizar AMBOS sin transición
+        const leftPos = x + 'px';
+        slider.style.width = leftPos;
+        handle.style.left = leftPos;
+      }
+      
+      // Inicio
+      handle.addEventListener('mousedown', () => {
+        isActive = true;
+      });
+      
+      handle.addEventListener('touchstart', (e) => {
+        isActive = true;
+        e.preventDefault();
+      });
+      
+      // Movimiento en tiempo real
+      document.addEventListener('mousemove', (e) => {
+        if (isActive) updateBoth(e);
+      });
+      
+      document.addEventListener('touchmove', (e) => {
+        if (isActive) {
+          e.preventDefault();
+          updateBoth(e);
+        }
+      }, { passive: false });
+      
+      // Fin
+      document.addEventListener('mouseup', () => {
+        isActive = false;
+      });
+      
+      document.addEventListener('touchend', () => {
+        isActive = false;
+      });
+      
+      // Click en contenedor
+      container.addEventListener('click', (e) => {
+        if (e.target === container || e.target === slider || e.target === slider.firstChild) {
+          updateBoth(e);
+        }
+      });
+    });
+  }
+  
+  // Ejecutar
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBeforeAfterSliders);
+  } else {
+    initBeforeAfterSliders();
+  }
+</script>

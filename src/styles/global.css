@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply text-crystal-800 bg-crystal-50;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-medium transition-all duration-300 transform hover:-translate-y-0.5;
+  }
+
+  .btn-primary {
+    @apply bg-accent-cyan text-white shadow-lg shadow-accent-cyan/25 hover:bg-accent-cyan/90;
+  }
+
+  .btn-secondary {
+    @apply bg-crystal-200 text-crystal-800 hover:bg-crystal-300;
+  }
+
+  .glass-effect {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-lg;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-crystal-800 mb-8 text-center;
+  }
+
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.3s ease-out;
+}
+
+/* Animaciones de scroll entrada */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Clases para animar cuando entran al viewport */
+.scroll-animation {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.scroll-animation.fade-in-up.scroll-animate {
+  animation: fadeInUp 0.7s ease-out forwards;
+}
+
+.scroll-animation.slide-in-left.scroll-animate {
+  animation: slideInLeft 0.7s ease-out forwards;
+}
+
+.scroll-animation.slide-in-right.scroll-animate {
+  animation: slideInRight 0.7s ease-out forwards;
+}
+
+.scroll-animation.slide-in-up.scroll-animate {
+  animation: slideInUp 0.7s ease-out forwards;
+}
+
+.scroll-animation.zoom-in.scroll-animate {
+  animation: zoomIn 0.7s ease-out forwards;
+}
+
+.scroll-animation.fade-in-left.scroll-animate {
+  animation: fadeInLeft 0.7s ease-out forwards;
+}
+
+.scroll-animation.fade-in-right.scroll-animate {
+  animation: fadeInRight 0.7s ease-out forwards;
+}
+
+/* Utilidades de accesibilidad */
+.skip-link {
+  @apply sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 focus:z-50 
+         focus:bg-white focus:px-4 focus:py-2 focus:text-crystal-800 focus:outline-none focus:ring-2 focus:ring-accent-cyan;
+}
+
+/* Cards y efectos */
+.hover-card {
+  @apply transform transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
+}
+
+.glass-card {
+  @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-lg rounded-lg overflow-hidden;
+}
