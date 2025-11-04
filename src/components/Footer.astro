@@ -52,10 +52,10 @@ const faqs = [
 </script>
 <footer class="bg-crystal-900 text-white py-12">
   <div class="container">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-8 items-start justify-items-center md:justify-items-start">
       <!-- Logo y descripción -->
-      <div class="space-y-4">
-        <div class="flex items-center space-x-2">
+      <div class="space-y-4 text-center md:text-left">
+        <div class="flex items-center space-x-2 justify-center md:justify-start">
           <svg class="w-8 h-8 text-accent-cyan" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -70,8 +70,8 @@ const faqs = [
       </div>
 
       <!-- Preguntas Frecuentes Acordeón -->
-      <div>
-        <h3 class="text-lg font-semibold mb-4">Preguntas Frecuentes</h3>
+      <div class="w-full">
+        <h3 class="text-lg font-semibold mb-4 text-center md:text-left">Preguntas Frecuentes</h3>
         <ul class="space-y-0 text-sm">
           {faqs.map((faq, index) => (
             <li data-faq-item class="border-b border-crystal-700">
@@ -94,32 +94,10 @@ const faqs = [
         </ul>
       </div>
 
-      <!-- Horario -->
-      <div>
-        <h3 class="text-lg font-semibold mb-4">Horario de Atención</h3>
-        <ul class="space-y-2 text-crystal-400">
-          <li class="flex justify-between">
-            <span>Lunes - Viernes</span>
-            <span>9:00 - 18:00</span>
-          </li>
-          <li class="flex justify-between">
-            <span>Sábado</span>
-            <span>10:00 - 14:00</span>
-          </li>
-          <li class="flex justify-between">
-            <span>Domingo</span>
-            <span>Cerrado</span>
-          </li>
-        </ul>
-        <p class="mt-4 text-accent-cyan">
-          Servicio de emergencia 24/7
-        </p>
-      </div>
-
       <!-- Contacto -->
-      <div>
-        <h3 class="text-lg font-semibold mb-4">Contacto</h3>
-        <ul class="space-y-2 text-crystal-400">
+      <div class="w-full">
+        <h3 class="text-lg font-semibold mb-4 text-center md:text-left">Contacto</h3>
+        <ul class="space-y-2 text-crystal-400 text-center md:text-left">
           <li class="flex items-center space-x-2">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />

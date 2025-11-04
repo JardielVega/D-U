@@ -47,7 +47,7 @@ const glassImages = [
                 <!-- Testimonial a la izquierda, imagen a la derecha -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16 items-center">
                   <!-- Contenido testimonial -->
-                  <div class="order-2 md:order-1">
+                  <div class="order-1 md:order-1">
                     <div class="space-y-6">
                       <!-- Rating -->
                       <div class="flex items-center space-x-1">
@@ -80,14 +80,14 @@ const glassImages = [
                   </div>
 
                   <!-- Imagen de cristalería -->
-                  <div class="order-1 md:order-2 testimonial-image-container">
+                  <div class="order-2 md:order-2 testimonial-image-container">
                     <div class="relative group">
                       <div class="absolute -inset-4 bg-gradient-to-r from-accent-cyan/20 to-accent-glass/20 rounded-2xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                       <div class="relative bg-black/5 rounded-2xl overflow-hidden shadow-2xl border-4 border-crystal-300 transform transition-all duration-500 hover:shadow-2xl hover:border-accent-cyan group-hover:-rotate-1">
                         <img 
                           src={glassImages[idx]} 
                           alt="Proyecto de cristalería"
-                          class="w-full h-80 object-cover"
+                          class="w-full h-40 md:h-80 object-cover"
                           loading="lazy"
                           decoding="async"
                         />
@@ -99,50 +99,52 @@ const glassImages = [
               ) : (
                 <!-- Imagen a la izquierda, testimonial a la derecha -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16 items-center">
+                  <!-- Contenido testimonial -->
+                  <div class="order-1 md:order-2">
+                    <div class="space-y-6">
+                      <!-- Rating -->
+                      <div class="flex items-center space-x-1">
+                        {[...Array(testimonial.rating)].map(() => (
+                          <svg class="w-5 h-5 text-accent-cyan" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                          </svg>
+                        ))}
+                      </div>
+                      
+                      <!-- Texto del testimonio -->
+                      <p class="text-lg text-crystal-700 leading-relaxed italic font-light">
+                        "{testimonial.content}"
+                      </p>
+
+                      <!-- Información del cliente -->
+                      <div class="flex items-center space-x-4 pt-6 border-t border-crystal-200">
+                        <img 
+                          src={testimonial.image} 
+                          alt={testimonial.name}
+                          class="w-16 h-16 rounded-full object-cover ring-3 ring-accent-cyan/30 shadow-lg"
+                          loading="lazy"
+                        />
+                        <div>
+                          <h3 class="text-xl font-bold text-crystal-800">{testimonial.name}</h3>
+                          <p class="text-crystal-500 font-medium">{testimonial.role}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
                   <!-- Imagen de cristalería -->
-                  <div class="testimonial-image-container">
+                  <div class="order-2 md:order-1 testimonial-image-container">
                     <div class="relative group">
                       <div class="absolute -inset-4 bg-gradient-to-r from-accent-cyan/20 to-accent-glass/20 rounded-2xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                       <div class="relative bg-black/5 rounded-2xl overflow-hidden shadow-2xl border-4 border-crystal-300 transform transition-all duration-500 hover:shadow-2xl hover:border-accent-cyan group-hover:rotate-1">
                         <img 
                           src={glassImages[idx]} 
                           alt="Proyecto de cristalería"
-                          class="w-full h-80 object-cover"
+                          class="w-full h-40 md:h-80 object-cover"
                           loading="lazy"
                           decoding="async"
                         />
                         <div class="absolute inset-0 bg-gradient-to-t from-crystal-900/30 to-transparent"></div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Contenido testimonial -->
-                  <div class="space-y-6">
-                    <!-- Rating -->
-                    <div class="flex items-center space-x-1">
-                      {[...Array(testimonial.rating)].map(() => (
-                        <svg class="w-5 h-5 text-accent-cyan" fill="currentColor" viewBox="0 0 20 20">
-                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                        </svg>
-                      ))}
-                    </div>
-                    
-                    <!-- Texto del testimonio -->
-                    <p class="text-lg text-crystal-700 leading-relaxed italic font-light">
-                      "{testimonial.content}"
-                    </p>
-
-                    <!-- Información del cliente -->
-                    <div class="flex items-center space-x-4 pt-6 border-t border-crystal-200">
-                      <img 
-                        src={testimonial.image} 
-                        alt={testimonial.name}
-                        class="w-16 h-16 rounded-full object-cover ring-3 ring-accent-cyan/30 shadow-lg"
-                        loading="lazy"
-                      />
-                      <div>
-                        <h3 class="text-xl font-bold text-crystal-800">{testimonial.name}</h3>
-                        <p class="text-crystal-500 font-medium">{testimonial.role}</p>
                       </div>
                     </div>
                   </div>
@@ -154,10 +156,10 @@ const glassImages = [
       </div>
 
       <!-- Controles de navegación -->
-      <div class="flex justify-center items-center space-x-6 mt-16">
+      <div class="flex flex-col md:flex-row justify-center items-center space-x-6 mt-16">
         <button 
           id="prev-testimonial"
-          class="p-4 rounded-full bg-gradient-to-r from-crystal-200 to-crystal-300 text-crystal-700 hover:from-accent-cyan hover:to-accent-glass hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-110 active:scale-95"
+          class="hidden md:inline-flex p-4 rounded-full bg-gradient-to-r from-crystal-200 to-crystal-300 text-crystal-700 hover:from-accent-cyan hover:to-accent-glass hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-110 active:scale-95"
           aria-label="Testimonio anterior"
         >
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -177,7 +179,7 @@ const glassImages = [
 
         <button 
           id="next-testimonial"
-          class="p-4 rounded-full bg-gradient-to-r from-crystal-200 to-crystal-300 text-crystal-700 hover:from-accent-cyan hover:to-accent-glass hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-110 active:scale-95"
+          class="hidden md:inline-flex p-4 rounded-full bg-gradient-to-r from-crystal-200 to-crystal-300 text-crystal-700 hover:from-accent-cyan hover:to-accent-glass hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-110 active:scale-95"
           aria-label="Siguiente testimonio"
         >
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -187,7 +189,7 @@ const glassImages = [
       </div>
 
       <!-- Indicador de slide actual -->
-      <div class="text-center mt-8 text-crystal-500 text-sm font-medium">
+      <div class="hidden md:block text-center mt-8 text-crystal-500 text-sm font-medium">
         <span id="slide-counter">1</span> / <span>{testimonials.length}</span>
       </div>
     </div>
@@ -352,6 +354,116 @@ const glassImages = [
       wrapper.addEventListener('mouseleave', () => {
         isPlaying = true;
         startAutoplay();
+      });
+
+      // Soporte para deslizamiento táctil (swipe)
+      let touchStartX = 0;
+      let touchEndX = 0;
+      let isDragging = false;
+      let dragStartX = 0;
+      let currentTranslate = 0;
+      let prevTranslate = 0;
+
+      // Touch events
+      wrapper.addEventListener('touchstart', (e) => {
+        isDragging = true;
+        touchStartX = e.changedTouches[0].screenX;
+        dragStartX = e.changedTouches[0].clientX;
+        prevTranslate = currentIndex * -100;
+        if (autoplayTimer !== null) {
+          clearInterval(autoplayTimer);
+        }
+      }, false);
+
+      wrapper.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        
+        const currentX = e.changedTouches[0].clientX;
+        const diff = currentX - dragStartX;
+        const translate = prevTranslate + (diff / wrapper.offsetWidth) * 100;
+        
+        if (track) {
+          track.style.transition = 'none';
+          track.style.transform = `translateX(${translate}%)`;
+        }
+      }, false);
+
+      wrapper.addEventListener('touchend', (e) => {
+        isDragging = false;
+        touchEndX = e.changedTouches[0].screenX;
+        
+        const diff = touchStartX - touchEndX;
+        const threshold = wrapper.offsetWidth * 0.1; // 10% de la pantalla
+
+        if (Math.abs(diff) > threshold) {
+          if (diff > 0) {
+            // Deslizó a la izquierda - siguiente
+            currentIndex = (currentIndex + 1) % testimonialCount;
+          } else {
+            // Deslizó a la derecha - anterior
+            currentIndex = (currentIndex - 1 + testimonialCount) % testimonialCount;
+          }
+        }
+
+        updateCarousel();
+        if (isPlaying) {
+          startAutoplay();
+        }
+      }, false);
+
+      // Mouse events para desktop (drag opcional)
+      wrapper.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        dragStartX = e.clientX;
+        prevTranslate = currentIndex * -100;
+        isPlaying = false;
+        if (autoplayTimer !== null) {
+          clearInterval(autoplayTimer);
+        }
+      });
+
+      wrapper.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        
+        const currentX = e.clientX;
+        const diff = currentX - dragStartX;
+        const translate = prevTranslate + (diff / wrapper.offsetWidth) * 100;
+        
+        if (track) {
+          track.style.transition = 'none';
+          track.style.transform = `translateX(${translate}%)`;
+        }
+      });
+
+      wrapper.addEventListener('mouseup', (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        
+        const diff = dragStartX - e.clientX;
+        const threshold = wrapper.offsetWidth * 0.1; // 10% de la pantalla
+
+        if (Math.abs(diff) > threshold) {
+          if (diff > 0) {
+            // Arrastró a la izquierda - siguiente
+            currentIndex = (currentIndex + 1) % testimonialCount;
+          } else {
+            // Arrastró a la derecha - anterior
+            currentIndex = (currentIndex - 1 + testimonialCount) % testimonialCount;
+          }
+        }
+
+        updateCarousel();
+        isPlaying = true;
+        startAutoplay();
+      });
+
+      wrapper.addEventListener('mouseleave', () => {
+        if (isDragging) {
+          isDragging = false;
+          updateCarousel();
+          isPlaying = true;
+          startAutoplay();
+        }
       });
     }
 
